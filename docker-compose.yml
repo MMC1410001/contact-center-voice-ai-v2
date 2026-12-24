@@ -1,0 +1,16 @@
+services:
+  vite-app:
+    build: .
+    ports:
+      - "5173:5173"
+    restart: always
+    container_name: vite_app_dev
+    profiles: ["dev"]
+
+  vite-app-prod:
+    build: .
+    ports:
+      - "5175:5173"   # map host 5175 → container 5173
+    restart: always
+    container_name: vite_app_prod
+    profiles: ["prod"]
